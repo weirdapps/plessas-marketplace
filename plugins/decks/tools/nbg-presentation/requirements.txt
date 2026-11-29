@@ -4,7 +4,7 @@
 # else needs to. Every package below publishes wheels for macOS, Linux and Windows.
 
 # Deck specs and the brand tokens
-pyyaml>=6.0.3
+pyyaml>=6.0.4
 # The deck spec contract (deck.schema.json is JSON Schema 2020-12)
 jsonschema>=4.26.0
 
