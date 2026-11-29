@@ -17738,10 +17738,10 @@ var package_default = {
     "outlook-tool": "git+https://x@github.com/weirdapps/outlook-access.git#10f39684154ad84a41d5bfdb8c52bc354eabeade"
   },
   devDependencies: {
-    "@types/node": "~26.6.6",
+    "@types/node": "~26.6.11",
     esbuild: "0.28.2",
     typescript: "~7.0.2",
-    vitest: "~5.1.1"
+    vitest: "~5.1.2"
   }
 };
 
