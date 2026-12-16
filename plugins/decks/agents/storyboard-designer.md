@@ -121,18 +121,19 @@ be made.
 - **Library first.** Duotone icons: search `${CLAUDE_PLUGIN_ROOT}/assets/icons/INDEX.md` with Grep
   for the concept, confirm the file exists with Glob. App screenshots:
   `${CLAUDE_PLUGIN_ROOT}/assets/screenshots/<product>/INDEX.md`. Logos:
-  `${CLAUDE_PLUGIN_ROOT}/assets/logos/INDEX.md`. Illustrations for a large image slot: the SVGs in
-  `${CLAUDE_PLUGIN_ROOT}/assets/illustrations/splash/`, which scale to any size; the PNG
-  illustrations are 800 px wide, about 5.3 in at most. In `deck.yaml` write a library file as its
+  `${CLAUDE_PLUGIN_ROOT}/assets/logos/INDEX.md`. Never the library illustrations in
+  `${CLAUDE_PLUGIN_ROOT}/assets/illustrations/` (PNG or splash SVG): they are app mockup
+  placeholders, not deck art. A large image slot takes a generated illustration or nothing. In `deck.yaml` write a library file as its
   path relative to the plugin's assets folder (for example `icons/money/Coins.png`); the builder
   resolves a relative path against the folder holding `deck.yaml` first, then the plugin's assets.
 - **Resolution.** The builder never enlarges a PNG or JPEG past 150 DPI: one too small for its slot
   is drawn smaller, and `check` warns with the pixel width it needs. Pick a bigger file or an SVG.
 - **Generated illustrations.** First run
   `bash "${CLAUDE_PLUGIN_ROOT}/bin/decks-py" illustrate --probe`. Exit 0: plan them. Exit 3 (no
-  `GEMINI_API_KEY`): use the library's illustrations and icons instead, and say so in your
-  return. Each request gets a `fallback`, the library file the command puts in its place if
-  generation is unavailable or fails, so the slide still builds. Mark exactly one request
+  `GEMINI_API_KEY`): plan no illustrations, use library icons or a layout without a picture, and
+  say so in your return. Each request gets `fallback: none`: if generation is unavailable or fails,
+  the command removes the picture and lets the layout fill the space; it never substitutes a
+  library illustration. Mark exactly one request
   `anchor: true`, the deck's central scene (usually the vision): it is drawn first and every other
   illustration is drawn in its style, so the set reads as one hand. Several illustrations may
   share a slide when they come from this set, one per card or column at the same size (four
@@ -159,7 +160,7 @@ be made.
       brief: "colleagues and small AI agents working together around one shared data platform"
       size_in: [6.0, 4.6]             # the box the picture fills: its shape, nothing more
       anchor: true                    # exactly one per deck, drawn first
-      fallback: illustrations/Growth.png   # library file used if generation is unavailable
+      fallback: none                  # if generation is unavailable, drop the picture; never a library illustration
     - kind: infographic
       output: images/S07_funnel.svg
       brief: "four-stage funnel: 120k visits, 40k starts, 18k completed, 11k funded"
@@ -203,8 +204,8 @@ slides:
   S05 content -> chart area_line (quarterly trend)
 assets to make:
   S04 icon images/S04_contactless.svg "a card with a contactless wave"
-  S05 illustration images/S05_vision.png anchor size_in [6.0, 4.6] fallback illustrations/Growth.png "colleagues and ..."
+  S05 illustration images/S05_vision.png anchor size_in [6.0, 4.6] fallback none "colleagues and ..."
   S07 infographic images/S07_funnel.svg size_in [12.59, 4.87] "four-stage funnel: ..."
-illustrations: available | unavailable (library used instead)
+illustrations: available | unavailable (pictures dropped)
 notes: <anything the command must decide, e.g. keynote criteria met, a message that needs rewording>
 ```

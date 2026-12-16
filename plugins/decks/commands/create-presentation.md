@@ -128,9 +128,10 @@ out together in one message, one agent per request: `decks:illustrator` (kind `i
 `decks:infographic-specialist` (kind `infographic`), `decks:device-mockup` (kind `mockup`). Give
 each its request's fields and `<WORK>/<output>` as the file to write.
 
-An illustrator that returns `unavailable` or `failed` is not retried: put the request's `fallback`
-library path in place of its output path in `deck.yaml`, then run `check`. When the anchor itself
-is unavailable, every illustration request takes its fallback without being dispatched. Pass the
+An illustrator that returns `unavailable` or `failed` is not retried: remove that picture from
+`deck.yaml` (never put a library illustration in its place: those are app mockup placeholders),
+then run `check`. When the anchor itself is unavailable, every illustration request is dropped
+without being dispatched. Pass the
 alt text each illustrator returns to the build.
 
 ### 7. Build
