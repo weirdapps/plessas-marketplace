@@ -86,10 +86,10 @@ cover. Pick each slide's components by its message (numbers that matter: KPI til
 cards or a table; a trend: bars; a sequence: process). Fill 60-85% of the body (Standard #2.7):
 a sparse slide gets `lead` text or a larger exhibit, not empty space.
 
-Pictures: icons from `${CLAUDE_PLUGIN_ROOT}/assets/icons/` (index in its `INDEX.md`), library
-illustrations from `${CLAUDE_PLUGIN_ROOT}/assets/illustrations/`. For idea slides (vision,
+Pictures: icons from `${CLAUDE_PLUGIN_ROOT}/assets/icons/` (index in its `INDEX.md`). Never the
+library illustrations in `assets/illustrations/`: they are app mockup placeholders. For idea slides (vision,
 operating model, before and after) dispatch `decks:illustrator` as `/decks:create-presentation`
-step 6 describes, writing into `<WORK>/images/`; on `unavailable`, use the library picture.
+step 6 describes, writing into `<WORK>/images/`; on `unavailable`, leave the picture out.
 Reference every picture by its path; the build inlines it.
 
 Keynote mode: one archetype per slide from `keynote.yaml` (`k-cover`, statement, hero, duo,

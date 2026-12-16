@@ -139,6 +139,8 @@ icon to a single tint.
 **Total:** 21 PNG and 1 PDF, plus the 9 SVG splash set
 **Style:** Teal line-art on transparent background, glassmorphic panels
 
+**Never in a presentation.** These library illustrations (PNG, PDF and the `splash/` SVGs) are mockup placeholders for app screens, not deck art (owner rule, 2026-12-16). A slide that needs a picture takes a generated illustration (`decks:illustrator`), library icons, or no picture.
+
 ### Available Illustrations
 
 | Filename | What it Shows | Use When |
@@ -314,8 +316,6 @@ See `assets/screenshots/*/INDEX.md` for complete reference per product.
 
 | Need | Asset Type | Path |
 |------|-----------|------|
-| Visual for loan approval | Illustration | `illustrations/Application_Approved.png` |
-| Card product visual | Illustration | `illustrations/card.png` |
 | Payment flow icon | Icon | `icons/money/Mobile_Payments.png` |
 | Security feature icon | Icon | `icons/security/Shield.png` |
 | Mobile app screenshot | Screenshot | `screenshots/retail-mobile/*.png` |

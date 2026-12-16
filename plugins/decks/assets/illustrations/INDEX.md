@@ -5,6 +5,8 @@
 **Format:** PNG with transparent background (RGBA), 800px wide (heights in the table)
 **Style:** Teal line-art on transparent/light background, consistent with NBG digital apps visual language
 
+**Never in a presentation.** These library illustrations (PNG, PDF and the `splash/` SVGs) are mockup placeholders for app screens, not deck art (owner rule, 2026-12-16). A slide that needs a picture takes a generated illustration (`decks:illustrator`), library icons, or no picture.
+
 ---
 
 ## Illustration Directory
