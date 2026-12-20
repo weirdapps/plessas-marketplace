@@ -184,6 +184,7 @@ type:
   table_header:       {size: 12, bold: true, color: white}
   table_body:         {size: 12, bold: false, color: body_text}
   chart_data_label:   {size: 12, bold: true, color: dark_teal}
+  chart_waterfall_label: {size: 16, bold: true, color: dark_teal}   # owner rule 2026-12-02: waterfall values read larger
   chart_axis:         {size: 12, bold: false, color: body_text}
   chart_legend:       {size: 12, bold: false, color: body_text}
 
