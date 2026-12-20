@@ -436,7 +436,9 @@ def test_line_series_are_named_at_their_line_ends_not_in_a_legend(build):
     assert x + w < 0.97, "room is kept right of the plot for the names"
 
 
-def test_waterfall_step_labels_sit_above_the_bar_and_totals_inside(build):
+def test_waterfall_bars_on_the_axis_label_on_top_and_floating_bars_inside(build):
+    """Owner rule 2026-12-02: a bar that starts from the axis carries its label on top;
+    a bar that floats carries it inside. Labels print larger than other chart labels."""
     slide = {
         "type": "waterfall",
         "content": {"title": "The bridge", "source": SOURCE},
@@ -446,7 +448,8 @@ def test_waterfall_step_labels_sit_above_the_bar_and_totals_inside(build):
                 "items": [
                     {"label": "Start", "value": 10},
                     {"label": "Up", "value": 2},
-                    {"label": "End", "value": 12},
+                    {"label": "Down", "value": -5},
+                    {"label": "End", "value": 7},
                 ]
             },
         },
@@ -456,10 +459,23 @@ def test_waterfall_step_labels_sit_above_the_bar_and_totals_inside(build):
     series = root.findall(".//c:barChart/c:ser", NS)
     names = [s.find(".//c:tx//c:v", NS).text for s in series]
     assert names[0] == "Base" and names[-1] == "Labels"
-    labels = series[-1].findall("c:dLbls/c:dLbl", NS)
-    assert [lbl.find("c:idx", NS).get("val") for lbl in labels] == ["1"]
-    assert labels[0].find("c:dLblPos", NS).get("val") == "inBase"
-    assert "".join(t.text for t in labels[0].iter(f"{A}t")) == "+2"
+
+    def placed(ser):
+        out = {}
+        for lbl in ser.findall("c:dLbls/c:dLbl", NS):
+            text = "".join(t.text or "" for t in lbl.iter(f"{A}t"))
+            if text:
+                out[int(lbl.find("c:idx", NS).get("val"))] = (
+                    text,
+                    lbl.find("c:dLblPos", NS).get("val"),
+                    int(next(lbl.iter(f"{A}rPr")).get("sz")),
+                )
+        return out
+
+    on_top = placed(series[-1])
+    inside = placed(series[1])
+    assert on_top == {0: ("10", "inBase", 1600), 3: ("7", "inBase", 1600)}
+    assert inside == {1: ("+2", "ctr", 1600), 2: ("-5", "ctr", 1600)}
 
 
 @pytest.mark.parametrize(

@@ -1154,9 +1154,9 @@ def add_waterfall(
     zero, and an empty label carrier. Each visible part takes its kind's colour point
     by point, so the chart never looks like more than the one exhibit it is.
 
-    A step's label sits just above its bar, on the carrier stacked on top: inside a
-    thin bar a centred label runs over both edges. Totals, and steps below zero, keep
-    a centred label in the bar."""
+    A bar that stands on the axis (a total, or a first step from zero) carries its
+    label just above it, on the carrier stacked on top. A floating bar, and any bar
+    below zero, carries a centred label inside it. Labels use chart_waterfall_label."""
     cfg = CHARTS["waterfall"]
     segments = waterfall_segments(spec["data"]["items"])
     values = [s["value"] for s in segments]
@@ -1199,10 +1199,12 @@ def add_waterfall(
                 point.format.fill.solid()
                 point.format.fill.fore_color.rgb = RGBColor.from_string(colours[seg["kind"]])
                 _no_line(point.format)
-    above = hexcolor(str(nbg_tokens.get("type.chart_data_label.color")))
-    for index, (seg, (_, pos, neg)) in enumerate(zip(segments, parts, strict=True)):
-        floating_above_zero = seg["kind"] != "total" and neg == 0
-        if floating_above_zero:
+    above = hexcolor(str(nbg_tokens.get("type.chart_waterfall_label.color")))
+    for index, (seg, (base, pos, neg)) in enumerate(zip(segments, parts, strict=True)):
+        # Owner rule 2026-12-02: a bar standing on the axis carries its label on top
+        # (on the carrier stacked above it); a floating bar carries it inside.
+        on_axis_above_zero = base == 0 and neg == 0
+        if on_axis_above_zero:
             label = carrier.points[index].data_label
             position, colour = XL_LABEL_POSITION.INSIDE_BASE, above
         else:
@@ -1212,7 +1214,7 @@ def add_waterfall(
         tf = label.text_frame
         tf.text = _format_delta(seg["value"], seg["kind"], number_format, lang)
         for run in tf.paragraphs[0].runs:
-            _set_font(run.font, "chart_data_label", color_hex=colour)
+            _set_font(run.font, "chart_waterfall_label", color_hex=colour)
         label.position = position
     _category_axis(chart)
     _value_axis(
