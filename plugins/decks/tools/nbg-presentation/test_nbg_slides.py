@@ -919,9 +919,13 @@ def test_a_palette_png_with_a_transparent_index_is_embedded_as_rgba(build, tmp_p
 
     from PIL import Image
 
-    img = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
-    img.paste((0, 123, 133, 255), (100, 75, 300, 225))
-    img.quantize(colors=8).save(tmp_path / "palette.png")
+    # Built as a palette image with an explicit transparent index: Pillow 13.1's
+    # quantize() of an RGBA image no longer records one, so it stopped making the
+    # file this test is about.
+    img = Image.new("P", (400, 300), 0)
+    img.putpalette([0, 0, 0, 0, 123, 133] + [0, 0, 0] * 254)
+    img.paste(1, (100, 75, 300, 225))
+    img.save(tmp_path / "palette.png", transparency=0)
     with Image.open(tmp_path / "palette.png") as saved:
         assert saved.mode == "P" and "transparency" in saved.info, "the fixture is the defect"
     slide = {
